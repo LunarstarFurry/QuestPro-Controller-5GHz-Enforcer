@@ -4,6 +4,8 @@ An Xposed / Vector module for the Meta Quest Pro (`seacliff`) that stops the hea
 
 Just a Quick Note that depends on ur firmware version, it may or may not increase ur Latency for VR Streaming, feel free to give it a go!
 
+> Tested on Meta Quest Pro (`seacliff`) running Meta firmware v2.6 (206) with Singularity temp root / Vector.
+
 ## Why this exists
 
 Meta's Connection Management Service (`CMSHeadset.apk`, `com.oculus.os.cm`) handles the Wi-Fi Direct link between the headset and the two Touch Pro controllers.
@@ -21,6 +23,14 @@ The module hooks `com.oculus.os.cm` via Vector (Xposed) and:
 4. Hooks `P2pChannelManager.getChannelWhenNotLowLatency()` and `P2pChannelManager.getNewChannel()` so that even when the headset is on **6GHz Wi-Fi 6E**, 2.4GHz (`<= 14`) fallbacks are intercepted and forced onto a country-compliant 5GHz channel (e.g. Channel 149 / 5745 MHz or Channel 36 / 5180 MHz).
 
 The controllers remain on an 80MHz 5GHz Wi-Fi Direct channel (e.g. Channel 124 / 5620 MHz or Channel 149 / 5745 MHz) even when low-latency mode is requested or when connected to 6GHz Wi-Fi 6E.
+
+## Settings UI & Live Status
+
+You can open **Quest Pro Controller 5GHz Enforcer** directly from your app launcher or via Vector's module settings icon to view live headset STA / controller P2P frequencies and toggle options dynamically:
+- **Enforce 5GHz Controller Link** (in-app master switch)
+- **Force 5GHz When Headset is on 6GHz**
+- **Prefer 5GHz SCC (Match Router Channel)**
+- **Avoid DFS Channels (`52–64`, `100–144`)** & **Only Avoid DFS on 6GHz / Non-5GHz Router**
 
 ## Safety
 
